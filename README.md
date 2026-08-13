@@ -40,5 +40,5 @@
 
 1. **Клонуйте репозиторій:**
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/TinderBolt-v3.git](https://github.com/YOUR_USERNAME/TinderBolt-v3.git)
+   git clone https://github.com/AlinaFetisova/TinderBolt-v3.git
    cd TinderBolt-v3
