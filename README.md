@@ -1,44 +1,70 @@
 # ⚡ TinderBolt v3 — AI Dating Assistant Telegram Bot
 
-**TinderBolt v3** — це навчальний Telegram-бот на базі Python та OpenAI (ChatGPT), створений під час 5-денного онлайн-марафону від **JavaRush**. 
-
-Бот розроблений для допомоги користувачам у сфері онлайн-знайомств: від оптимізації анкет та створення перших повідомлень до аналізу переписок, симуляції побачень та коучингу зі стосунків.
-
----
-
-## 🛠 Особливості розробки та кастомізація
-
-Проєкт побудований на базі підготовленого каркаса з готовими допоміжними функціями від авторів марафону (такими як `send_text`, `send_photo`, `send_text_buttons` тощо).
-
-### 💡 Власні допрацювання та покращення:
-* **🧠 AI-коуч зі стосунків (`/coach`)** — додано нову авторську функцію для аналізу складних ситуацій у спілкуванні, порад щодо стосунків та розбору дій.
-* **⚙️ Покращена логіка станів** — повністю перероблено логіку перемикання режимів бота: відмовлено від базового використання `dialog.mode` на користь більш гнучкого та надійного збереження станів користувача через `context.user_data`.
+**TinderBolt v3** is an educational Telegram bot built with Python and OpenAI (ChatGPT), developed during a 5-day online marathon by JavaRush.  
+The bot is designed to assist users in online dating: from profile optimization and generating openers to analyzing conversations, simulating dates, and offering relationship coaching.
 
 ---
 
-## 🚀 Основні можливості (7 команд)
+## 🛠️ Features & Customization
 
-* **🚀 /start** — Головне меню та запуск бота.
-* **✨ /profile** — Генерація та покращення анкет для дейтинг-додатків (Tinder, Bumble, Badoo).
-* **🧊 /opener** — Створення оригінальних перших фраз (icebreakers) для початку знайомства.
-* **💬 /message** — Аналіз переписки та підказки для влучних відповідей.
-* **🎭 /date** — AI-симулятор побачень у формі рольової гри.
-* **🧠 /coach** — Персональний AI-порадник та аналітик стосунків *(авторська функція)*.
-* **❓ /gpt** — Режим довільного діалогу з ChatGPT.
+The project is built on top of a starter framework provided by the marathon authors, utilizing helper functions like `send_text`, `send_photo`, and `send_text_buttons`.
+
+### 💡 Custom Enhancements & Improvements:
+* 🧠 **AI Relationship Coach (`/coach`)** — Added a custom, original feature designed to analyze complex communication scenarios, offer relationship advice, and review actions.
+* ⚙️ **Refactored State Logic** — Fully refactored mode switching logic, replacing the basic `dialog.mode` approach with a more flexible and reliable state management using `context.user_data`.
 
 ---
 
-## 🛠 Технологічний стек
+## 🚀 Core Functionality (7 Commands)
 
-* **Мова програмування:** Python 3.11+
-* **Бібліотеки:** `python-telegram-bot`, `python-dotenv`, `openai`
-* **Платформа навчання:** 5-денний марафон JavaRush
+* 🚀 **/start** — Main menu and bot initiation.
+* ✨ **/profile** — Generation and optimization of profiles for dating apps (Tinder, Bumble, Badoo).
+* 🧊 **/opener** — Generation of creative icebreakers to start conversations.
+* 💬 **/message** — Conversation analysis and suggested replies.
+* 🎭 **/date** — AI date simulator using roleplay interactions.
+* 🧠 **/coach** — Personal AI relationship advisor and situation analyst (custom feature).
+* ❓ **/gpt** — Free-form dialogue mode with ChatGPT.
 
 ---
 
-## 📦 Локальний запуск
+## 🛠️ Tech Stack
 
-1. **Клонуйте репозиторій:**
+* **Language:** Python 3.11+
+* **Libraries:** `python-telegram-bot`, `python-dotenv`, `openai`
+* **Learning Platform:** JavaRush 5-day Marathon
+
+---
+
+## **🚀 Getting Started**
+
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/AlinaFetisova/TinderBolt-v3.git
    cd TinderBolt-v3
+   ``` 
+   
+2. **Create and activate a virtual environment:**
+   ```bash
+   python -m venv venv
+   # Windows:
+   venv\Scripts\activate
+   # Linux/macOS:
+   source venv/bin/activate
+   ``` 
+   
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Set up environment variables:**  
+   Create a `.env` file in the root directory and add your API keys:
+   ```env
+   BOT_TOKEN=your_telegram_bot_token
+   OPENAI_TOKEN=your_openai_api_key
+   ```
+
+5. **Run the bot:**
+   ```bash
+   python bot.py
+   ```
