@@ -10,7 +10,7 @@ class ChatGptService:
             "models/gemini-3.5-flash-lite",
             "models/gemini-flash-latest",
         ]
-        # Створюємо список для зберігання історії (як у курсі)
+        # Створюємо список для зберігання історії
         self.message_list = []
 
     def _is_retryable_error(self, error: Exception) -> bool:
@@ -37,7 +37,7 @@ class ChatGptService:
                     )
                 except Exception as e:
                     last_error = e
-                    # 404 NOT_FOUND не має сенсу ретраїти — одразу перемикаємось на наступну модель
+                    # одразу перемикаємось на наступну модель
                     if "404" in str(e) or "NOT_FOUND" in str(e):
                         break
                     if not self._is_retryable_error(e):
