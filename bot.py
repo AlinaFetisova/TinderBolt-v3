@@ -63,7 +63,18 @@ async def date_button(update, context):
     #щоб коли ти натиснув кнопку, вона не блимала
     await update.callback_query.answer()
     await send_photo(update, context, query)
-    await send_text(update, context, text="Гарний вибір. \uD83D\uDE05 Ваша задача запросити дівчину/хлопця на побачення за 5 повідомлень! \uD83E\uDD70")
+
+    date_limits = {
+        "date_grande": 5,
+        "date_zendaya": 6,
+        "date_gosling": 7,
+        "date_robbie": 8,
+        "date_hardy": 10,
+    }
+
+    turns = date_limits.get(query, 5)
+
+    await send_text(update, context, text=f"Гарний вибір. \uD83D\uDE05 Ваша задача запросити співрозмовника на побачення за {turns} повідомлень! \uD83E\uDD70")
     #Програма бере назву зірки і йде в промт і зчитує інформацію
     prompt=load_prompt(query)
     #чат джпт зчитує інформацію і відповідає
@@ -148,6 +159,8 @@ async def profile_dialog(update,context):
         my_message = await send_text(update, context, text="ChatGPT генерує ваш профіль! Зачекайте кілька секунд")
         answer = await chatgpt.send_question(prompt, user_str)
         await my_message.edit_text(answer)
+        context.user_data.pop("mode", None)
+        context.user_data["counter"] = 0
 
 async def opener(update, context):
     context.user_data["mode"] = "opener"
