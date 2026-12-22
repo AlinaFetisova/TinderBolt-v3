@@ -60,7 +60,7 @@ async def date(update, context):
 async def date_button(update, context):
     #зберігання назва кнопки
     query=update.callback_query.data
-    #щоб коли ти натиснув кнопку, вона не блимала
+    #щоб коли була натиснута кнопка, вона не блимала
     await update.callback_query.answer()
     await send_photo(update, context, query)
 
@@ -86,7 +86,7 @@ async def date_dialog(update,context):
     my_message=await send_text(update, context, text="Набирає повідомплення...")
     #Щоб повідомлення накопичувались
     answer=await chatgpt.add_message(text)
-    #бот бере моє повідомлення(my_message) і редагує його текст на реальну відповідь від зірки
+    #бот бере повідомлення(my_message) і редагує його текст на реальну відповідь від зірки
     await my_message.edit_text(answer)
 
 async def message(update,context):
@@ -107,11 +107,11 @@ async def message_dialog(update, context):
 
 async def message_button(update,context):
     query=update.callback_query.data
-    # щоб коли ти натиснув кнопку, вона не блимала
+    # щоб коли була натиснута кнопка, вона не блимала
     await update.callback_query.answer()
 
     prompt=load_prompt(query)
-    # Бот бере всі репліки, які ви до цього копіювали і скидали йому, і склеює їх в один великий текст
+    # Бот бере всі репліки, які до цього копіювали і скидали йому, і склеює їх в один великий текст
     user_chat_history="\n\n".join(context.user_data.get("list", []))
     #Бот одразу відправляє коротке повідомлення
     my_message=await send_text(update,context, text="Думаю над варіантами...")
